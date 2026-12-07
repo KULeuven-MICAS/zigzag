@@ -31,7 +31,7 @@ var NAVTREEINDEX2 =
 "classzigzag_1_1mapping_1_1data__movement_1_1MemoryAccesses.html#a95f8660fd3eba340a7e171fc9673aad0":[2,0,14,2,0,1,0],
 "classzigzag_1_1mapping_1_1data__movement_1_1MemoryAccesses.html#abc96f7d8752376fc8fa898e92da2c7da":[2,0,14,2,0,1,1],
 "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html":[2,0,14,2,1,0],
-"classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a0760656b7fb9f44aefd5446d411cd7c8":[2,0,14,2,1,0,38],
+"classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a0760656b7fb9f44aefd5446d411cd7c8":[2,0,14,2,1,0,39],
 "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a082cdcfa72409342e932deb2013eec8d":[2,0,14,2,1,0,21],
 "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a0c51ab7e51c7cabf40001542fdf5b510":[2,0,14,2,1,0,26],
 "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a121e35c3f894ec00ae01b554235dc04a":[2,0,14,2,1,0,25],
@@ -50,6 +50,7 @@ var NAVTREEINDEX2 =
 "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a8c358fbbc89e1cc3019ab7fd0cf7f317":[2,0,14,2,1,0,28],
 "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a8c6244af906c0420d034427302f0ea36":[2,0,14,2,1,0,19],
 "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a8c9c71fd87a1443cfb10a73853e39055":[2,0,14,2,1,0,13],
+"classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a947abff366b44dc8032c4bd4dc30abab":[2,0,14,2,1,0,38],
 "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a964ceb968e67f29e294fd93dab0bb3ae":[2,0,14,2,1,0,5],
 "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a9ea07d0a8bb55a4b21a2cf801cda4886":[2,0,14,2,1,0,4],
 "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#aa209863329672dbf0472644e1f14bda9":[2,0,14,2,1,0,11],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "classzigzag_1_1opt_1_1salsa_1_1engine_1_1SalsaEngine.html#a95f2e9e3b2b2d837f962bcfb58a2011e":[2,0,14,3,1,0,0,8],
 "classzigzag_1_1opt_1_1salsa_1_1engine_1_1SalsaEngine.html#aba8809ccf144a88b5fab7160888143ff":[2,0,14,3,1,0,0,10],
 "classzigzag_1_1opt_1_1salsa_1_1engine_1_1SalsaEngine.html#abad7d445eb555517f300b6de6986a765":[2,0,14,3,1,0,0,5],
-"classzigzag_1_1opt_1_1salsa_1_1engine_1_1SalsaEngine.html#abaf5f317a670bea71ee80c5254732965":[2,0,14,3,1,0,0,9],
-"classzigzag_1_1opt_1_1salsa_1_1engine_1_1SalsaEngine.html#abb61bc4f1668ed9a0d6236c7799cd08d":[2,0,14,3,1,0,0,14]
+"classzigzag_1_1opt_1_1salsa_1_1engine_1_1SalsaEngine.html#abaf5f317a670bea71ee80c5254732965":[2,0,14,3,1,0,0,9]
 };

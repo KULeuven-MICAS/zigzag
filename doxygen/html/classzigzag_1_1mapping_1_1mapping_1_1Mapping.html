@@ -107,7 +107,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:add6718fb777b6f6f9a3a3216e15ef71a"><td class="mdescLeft">&#160;</td><td class="mdescRight">This function generates an list "psum_flag" that identify whether an output memory level holds partial or final output.  <a href="classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#add6718fb777b6f6f9a3a3216e15ef71a">More...</a><br /></td></tr>
 <tr class="separator:add6718fb777b6f6f9a3a3216e15ef71a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acce7225172122dd1ffacdcc7d5978552"><td class="memItemLeft" align="right" valign="top">def&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#acce7225172122dd1ffacdcc7d5978552">gen_data_precision_dict</a> (self)</td></tr>
-<tr class="memdesc:acce7225172122dd1ffacdcc7d5978552"><td class="mdescLeft">&#160;</td><td class="mdescRight">This function generates a dictionary that collect data precision for each operand at each arch level.  <a href="classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#acce7225172122dd1ffacdcc7d5978552">More...</a><br /></td></tr>
+<tr class="memdesc:acce7225172122dd1ffacdcc7d5978552"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collect two precisions for each operand at each architectural level: <code>data_precision_dict</code> holds the precision of the data moving between that level and the memory level above it, <code>stored_data_precision_dict</code> the precision of the data that level holds.  <a href="classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#acce7225172122dd1ffacdcc7d5978552">More...</a><br /></td></tr>
 <tr class="separator:acce7225172122dd1ffacdcc7d5978552"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a463bb5f9be357437ef56f7def57cd2ba"><td class="memItemLeft" align="right" valign="top">def&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a463bb5f9be357437ef56f7def57cd2ba">gen_r_ir_loop_list</a> (self)</td></tr>
 <tr class="memdesc:a463bb5f9be357437ef56f7def57cd2ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Given the combined mapping, generate r/ir loop size list at each level for each operand.  <a href="classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a463bb5f9be357437ef56f7def57cd2ba">More...</a><br /></td></tr>
@@ -156,6 +156,8 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a2a60403b49f277fc115b0d9d749adf8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa568423656aedd115b0eed5c7362faac"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#aa568423656aedd115b0eed5c7362faac">data_precision_dict</a></td></tr>
 <tr class="separator:aa568423656aedd115b0eed5c7362faac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a947abff366b44dc8032c4bd4dc30abab"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a947abff366b44dc8032c4bd4dc30abab">stored_data_precision_dict</a></td></tr>
+<tr class="separator:a947abff366b44dc8032c4bd4dc30abab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abb12dbcbeff3a85356700fd461f54608"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#abb12dbcbeff3a85356700fd461f54608">r_loop_size_per_level</a></td></tr>
 <tr class="separator:abb12dbcbeff3a85356700fd461f54608"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae15b3ed50bb3e0b1a5c3e600f910c526"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#ae15b3ed50bb3e0b1a5c3e600f910c526">r_loop_size_per_level2</a></td></tr>
@@ -387,7 +389,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>This function generates a dictionary that collect data precision for each operand at each arch level. </p>
+<p>Collect two precisions for each operand at each architectural level: <code>data_precision_dict</code> holds the precision of the data moving between that level and the memory level above it, <code>stored_data_precision_dict</code> the precision of the data that level holds. </p>
+<p>They differ for the output operand only: the memory level in which the last irrelevant loop ends holds partial outputs and sends final outputs up. </p>
 
 </div>
 </div>
@@ -820,6 +823,20 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">spatial_mapping</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a947abff366b44dc8032c4bd4dc30abab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a947abff366b44dc8032c4bd4dc30abab">&#9670;&nbsp;</a></span>stored_data_precision_dict</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">stored_data_precision_dict</td>
         </tr>
       </table>
 </div><div class="memdoc">

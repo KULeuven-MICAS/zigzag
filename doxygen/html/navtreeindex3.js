@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"classzigzag_1_1opt_1_1salsa_1_1engine_1_1SalsaEngine.html#abb61bc4f1668ed9a0d6236c7799cd08d":[2,0,14,3,1,0,0,14],
 "classzigzag_1_1opt_1_1salsa_1_1engine_1_1SalsaEngine.html#abd1e5bae637da295e27991d8c3a806e2":[2,0,14,3,1,0,0,3],
 "classzigzag_1_1opt_1_1salsa_1_1engine_1_1SalsaEngine.html#ac043b09e6f6aa476ed2ea2de8c321b83":[2,0,14,3,1,0,0,15],
 "classzigzag_1_1opt_1_1salsa_1_1engine_1_1SalsaEngine.html#aca2f4b7b4c0981f43f701f34406cd90e":[2,0,14,3,1,0,0,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "classzigzag_1_1utils_1_1DiGraphWrapper.html#afae9aa4972d9c4dda03188aa27f535d2":[2,0,14,6,1,16],
 "classzigzag_1_1utils_1_1DiGraphWrapper.html#afb7cfc46c59f268b599dd90cd943cbd8":[2,0,14,6,1,2],
 "classzigzag_1_1utils_1_1UniqueMessageFilter.html":[2,0,14,6,0],
-"classzigzag_1_1utils_1_1UniqueMessageFilter.html#ae64f0875afe3067b97ba370b354b9213":[2,0,14,6,0,0],
-"classzigzag_1_1utils_1_1UniqueMessageFilter.html#ae67a422836fd5f530bb392b7889836f9":[2,0,14,6,0,1]
+"classzigzag_1_1utils_1_1UniqueMessageFilter.html#ae64f0875afe3067b97ba370b354b9213":[2,0,14,6,0,0]
 };

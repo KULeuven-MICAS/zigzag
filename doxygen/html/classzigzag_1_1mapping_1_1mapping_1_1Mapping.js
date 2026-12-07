@@ -38,5 +38,6 @@ var classzigzag_1_1mapping_1_1mapping_1_1Mapping =
     [ "r_loop_size_per_level", "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#abb12dbcbeff3a85356700fd461f54608", null ],
     [ "r_loop_size_per_level2", "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#ae15b3ed50bb3e0b1a5c3e600f910c526", null ],
     [ "spatial_mapping", "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a1a81b4276ed57e54580bef8cb37bb2e5", null ],
+    [ "stored_data_precision_dict", "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a947abff366b44dc8032c4bd4dc30abab", null ],
     [ "temporal_mapping", "classzigzag_1_1mapping_1_1mapping_1_1Mapping.html#a0760656b7fb9f44aefd5446d411cd7c8", null ]
 ];

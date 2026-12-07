@@ -52,9 +52,9 @@ var NAVTREEINDEX =
 "____init_____8py.html",
 "classonnx__model__parser_1_1ONNXModelParserStage.html#ad22709b2e67308af35f55680d5a026e0",
 "classzigzag_1_1datatypes_1_1OperandABC.html#a3195ea87162f33a34d0079931a8194ca",
-"classzigzag_1_1opt_1_1salsa_1_1engine_1_1SalsaEngine.html#abd1e5bae637da295e27991d8c3a806e2",
-"classzigzag_1_1workload_1_1dnn__workload_1_1DNNWorkload.html",
-"functions_vars_u.html"
+"classzigzag_1_1opt_1_1salsa_1_1engine_1_1SalsaEngine.html#abb61bc4f1668ed9a0d6236c7799cd08d",
+"classzigzag_1_1utils_1_1UniqueMessageFilter.html#ae67a422836fd5f530bb392b7889836f9",
+"functions_vars_t.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
