@@ -9,8 +9,8 @@ workloads = (
 
 # Expected energy and latency for each workload defined above
 ens_lats = {
-    "zigzag/inputs/workload/resnet18.onnx": (1824433670.7199998, 2723036.0),
-    "zigzag/inputs/workload/resnet18.yaml": (2325711068.92, 3327467.0),
+    "zigzag/inputs/workload/resnet18.onnx": (1824433670.7199998, 2734840.4375),
+    "zigzag/inputs/workload/resnet18.yaml": (2325711068.92, 3340293.0),
 }
 
 

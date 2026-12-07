@@ -59,7 +59,7 @@ class Mapping:
         # Distinguish final output from partial output: "psum_flag"
         self.psum_flag = self.get_psum_flags()
 
-        # Generate a dictionary that collect data precision for each operand at each arch level
+        # Collect the data precision of each operand at each arch level, as moved and as stored
         self.gen_data_precision_dict()
 
         # Generate r/ir loop size list at each level for each operand
@@ -144,21 +144,29 @@ class Mapping:
         return psum_flag_l2h[1:] + [False]  # add an extra False on top for later indexing convenience
 
     def gen_data_precision_dict(self):
-        """! This function generates a dictionary that collect data precision for each operand at each arch level"""
+        """! Collect two precisions for each operand at each architectural level: `data_precision_dict` holds the
+        precision of the data moving between that level and the memory level above it, `stored_data_precision_dict`
+        the precision of the data that level holds. They differ for the output operand only: the memory level in
+        which the last irrelevant loop ends holds partial outputs and sends final outputs up."""
         input_operands = self.layer_node.input_operands
         output_operand = self.layer_node.output_operand
+        partial_precision = self.layer_node.operand_precision[output_operand]
+        final_precision = self.layer_node.operand_precision[Constants.FINAL_OUTPUT_LAYER_OP]
         data_precision_dict: dict[LayerOperand, list[int]] = {
             op: [self.layer_node.operand_precision[op]] * (self.mem_level[op] + 1) for op in input_operands
         }
-        data_precision_dict[output_operand] = []
-        for i in range(self.mem_level[output_operand] + 1):
-            if self.psum_flag[i]:
-                data_precision_dict[output_operand].append(self.layer_node.operand_precision[output_operand])
-            else:
-                data_precision_dict[output_operand].append(
-                    self.layer_node.operand_precision[Constants.FINAL_OUTPUT_LAYER_OP]
-                )
+        data_precision_dict[output_operand] = [
+            partial_precision if self.psum_flag[lv] else final_precision
+            for lv in range(self.mem_level[output_operand] + 1)
+        ]
+        # psum_flag is indexed by memory level, which is one below the architectural level that holds it
+        stored_data_precision_dict = dict(data_precision_dict)
+        stored_data_precision_dict[output_operand] = data_precision_dict[output_operand][:1] + [
+            partial_precision if self.psum_flag[mem_lv] else final_precision
+            for mem_lv in range(self.mem_level[output_operand])
+        ]
         self.data_precision_dict = data_precision_dict
+        self.stored_data_precision_dict = stored_data_precision_dict
 
     def gen_r_ir_loop_list(self):
         """! Given the combined mapping, generate r/ir loop size list at each level for each operand
@@ -279,7 +287,7 @@ class Mapping:
 
         data_bit_per_level_unrolled = {
             op: [
-                round(self.r_loop_size_cabl2[op][lv]) * self.data_precision_dict[op][lv]
+                round(self.r_loop_size_cabl2[op][lv]) * self.stored_data_precision_dict[op][lv]
                 for lv in range(self.spatial_mapping.arch_level[op])
             ]
             for op in self.operand_list
@@ -295,7 +303,8 @@ class Mapping:
 
         data_bit_per_level = {
             op: [
-                round(data_elem_unrolled * self.spatial_mapping.unit_unique[op][lv]) * self.data_precision_dict[op][lv]
+                round(data_elem_unrolled * self.spatial_mapping.unit_unique[op][lv])
+                * self.stored_data_precision_dict[op][lv]
                 for lv, data_elem_unrolled in enumerate(data_elem_per_level_unrolled[op])
             ]
             for op in self.operand_list
