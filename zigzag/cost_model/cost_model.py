@@ -814,13 +814,16 @@ class CostModelEvaluation(CostModelEvaluationABC):
     ) -> list[PortBeginOrEndActivity]:
         """! Calculate the loading activities for the memory port movement directions with period count of 1"""
         # Get the minimal and total amount of cycles for each operand in mem_op_level_direction_combs
-        # This is the amount of data required for a single period of the lowest memory level
+        # This is the amount of data required for a single period of the lowest memory level, at the precision it
+        # has in this movement direction
         # This is entry 1 in the mapping object as entry represents the operational array
         min_required_cycles: list[float] = []
         total_required_cycles: list[float] = []
         for mem_op, mem_lv, mov_dir in mem_op_level_direction_combs:
             layer_op = self.memory_operand_links.mem_to_layer_op(mem_op)
-            minimal_bits = self.mapping_int.data_bit_per_level_unrolled[layer_op][1]
+            umdm = self.mapping_int.unit_mem_data_movement[layer_op][mem_lv]
+            precision = umdm.get_attribute(DataMoveAttr.DATA_PRECISION).get(mov_dir)
+            minimal_bits = self.mapping_int.data_elem_per_level_unrolled[layer_op][1] * precision
             minimal_cycles_op = ceil(minimal_bits / port.bw_max)
             min_required_cycles.append(minimal_cycles_op)
             # self.real_data_trans_cycle takes into account that the MemoryLevel might be unrolled
