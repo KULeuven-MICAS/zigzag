@@ -47,10 +47,16 @@ class GemmParser(ONNXOperatorParser):
         }
 
         # I[B,H][D][C] * W[B,H][C][K] -> O[B,H][D][K]
-        assert input_shape[-2] == output_shape[-2], "First dimension of input and output matrix must be the same"
         size_d = input_shape[-2]
         size_c = input_shape[-1]
         size_k = output_shape[-1]
+        if min(size_d, size_c, size_k, output_shape[-2]) <= 0:
+            raise ValueError(
+                f"{self.node.op_type} node {self.node.name!r} requires positive static matrix dimensions; "
+                f"got input shape {input_shape} and output shape {output_shape}. "
+                "Set the unresolved dimensions to concrete sizes and rerun ONNX shape inference."
+            )
+        assert size_d == output_shape[-2], "First dimension of input and output matrix must be the same"
         size_h = 0  # In transformers, this dimension represents the number of heads
 
         match len(input_shape):
